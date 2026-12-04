@@ -11,8 +11,7 @@ SECRET_KEY = os.environ.get(
     "SECRET_KEY", "django-insecure-lab1-demo-key"
 )
 
-# Локально удобно видеть стили сразу, поэтому по умолчанию DEBUG включён.
-# В контейнере docker-compose явно задаёт DJANGO_DEBUG=0.
+
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = ["*"]
 CSRF_TRUSTED_ORIGINS = [
