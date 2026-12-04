@@ -1,11 +1,11 @@
-import os
+﻿import os
 import urllib.parse
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 APP_NAME = "Computer Helper"
-APP_VERSION = "0.0.4"
+APP_VERSION = "0.0.5"
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY", "django-insecure-lab1-demo-key"
@@ -86,3 +86,4 @@ STORAGES = {
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+

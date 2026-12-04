@@ -20,6 +20,8 @@
                href="{% url 'ticket_list' %}">Заявки</a>
             <a class="nav__link{% if request.resolver_match.url_name == 'ticket_create' %} nav__link--active{% endif %}"
                href="{% url 'ticket_create' %}">Новая заявка</a>
+            <a class="nav__link{% if request.resolver_match.url_name == 'event_list' %} nav__link--active{% endif %}"
+               href="{% url 'event_list' %}">Уведомления</a>
         </nav>
     </div>
 </header>

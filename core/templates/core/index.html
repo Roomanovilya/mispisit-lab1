@@ -1,4 +1,4 @@
-{% extends "core/base.html" %}
+﻿{% extends "core/base.html" %}
 
 {% block title %}Главная{% endblock %}
 
@@ -24,10 +24,23 @@
     </li>
 </ul>
 
+<h2>Последнее уведомление</h2>
+<p>
+    {% if last_event %}
+        {{ last_event.message }}
+        <span class="muted">· {{ last_event.created_at|date:"d.m.Y H:i" }}</span>
+    {% else %}
+        <span class="muted">Уведомлений ещё нет: сообщение появится после создания первой заявки.</span>
+    {% endif %}
+</p>
+<p><a href="{% url 'event_list' %}">Все уведомления</a></p>
+
 <h2>Что можно сделать</h2>
 <ul class="links">
     <li><a href="{% url 'ticket_list' %}">Список заявок</a> — все обращения из базы.</li>
     <li><a href="{% url 'ticket_create' %}">Новая заявка</a> — форма с проверкой темы.</li>
+    <li><a href="{% url 'event_list' %}">Уведомления</a> — сообщения о действиях в системе.</li>
     <li><a href="{% url 'ticket_detail' ticket_id=999999 %}">Пример отказа</a> — карточка несуществующей заявки.</li>
 </ul>
 {% endblock %}
+

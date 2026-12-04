@@ -1,17 +1,19 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
-from .models import Ticket
+from .models import Event, Ticket
 
 MIN_TITLE_LENGTH = 5
 
 
 def index(request):
-    """Главный экран версии 0.0.4: описание системы и переходы к функциям."""
+    """Главный экран версии 0.0.5."""
     tickets = Ticket.objects.all()
     return render(request, "core/index.html", {
         "total": tickets.count(),
         "new_count": tickets.filter(status="Новая").count(),
         "last_ticket": tickets.first(),
+        "last_event": Event.objects.first(),
     })
 
 
@@ -35,7 +37,7 @@ def ticket_detail(request, ticket_id):
 
 
 def ticket_create(request):
-    """Функция 3: форма создания заявки с проверкой темы."""
+    """Функция 3: форма создания заявки; создаёт событие-уведомление."""
     form_data = {"title": "", "description": "", "priority": "Обычный"}
     error = None
 
@@ -53,10 +55,14 @@ def ticket_create(request):
         elif form_data["priority"] not in dict(Ticket.PRIORITY_CHOICES):
             error = "Выберите приоритет из списка."
         else:
-            Ticket.objects.create(
+            ticket = Ticket.objects.create(
                 title=form_data["title"],
                 description=form_data["description"],
                 priority=form_data["priority"],
+            )
+            Event.objects.create(
+                ticket=ticket,
+                message=f"Создана заявка №{ticket.id} «{ticket.title}»",
             )
             return redirect("ticket_list")
 
@@ -64,3 +70,21 @@ def ticket_create(request):
         "error": error,
         "form_data": form_data,
     })
+
+
+def event_list(request):
+    """Новый экран 0.0.5: уведомления о событиях системы."""
+    events = Event.objects.select_related("ticket").all()
+    return render(request, "core/events.html", {
+        "events": events,
+        "unread": events.filter(status=Event.STATUS_NEW).count(),
+    })
+
+
+@require_POST
+def event_mark_read(request, event_id):
+    """Отметить уведомление прочитанным."""
+    event = get_object_or_404(Event, id=event_id)
+    event.status = Event.STATUS_READ
+    event.save(update_fields=["status"])
+    return redirect("event_list")

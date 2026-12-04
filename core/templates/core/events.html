@@ -1,0 +1,53 @@
+{% extends "core/base.html" %}
+
+{% block title %}Уведомления{% endblock %}
+
+{% block content %}
+<h1>Уведомления</h1>
+<p class="subtitle">
+    Сообщения о действиях в системе. Всего: {{ events|length }}, новых: {{ unread }}.
+</p>
+<p><a class="button" href="{% url 'ticket_create' %}">Создать заявку</a></p>
+
+{% if events %}
+<table>
+    <thead>
+        <tr>
+            <th>Уведомление</th>
+            <th>Запись</th>
+            <th>Когда</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in events %}
+        <tr{% if e.is_unread %} class="row-new"{% endif %}>
+            <td>{{ e.message }}</td>
+            <td>
+                <a href="{% url 'ticket_detail' e.ticket.id %}">
+                    заявка №{{ e.ticket.id }}
+                </a>
+            </td>
+            <td class="cell-date">{{ e.created_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ e.status }}</td>
+            <td>
+                {% if e.is_unread %}
+                <form method="post" action="{% url 'event_mark_read' e.id %}">
+                    {% csrf_token %}
+                    <button class="button button--small button--secondary" type="submit">Прочитано</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty">
+    <p>Уведомлений пока нет.</p>
+    <p class="muted">Сообщение появляется, когда в системе создают заявку.</p>
+    <p><a href="{% url 'ticket_create' %}">Создать заявку</a></p>
+</div>
+{% endif %}
+{% endblock %}

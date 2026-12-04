@@ -329,3 +329,18 @@ tbody tr:hover {
 .params dd {
     margin: 0;
 }
+
+/* ---------- события ---------- */
+
+.row-new {
+    background: #f2f8f2;
+}
+
+.button--small {
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+form {
+    margin: 0;
+}
