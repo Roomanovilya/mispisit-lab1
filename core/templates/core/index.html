@@ -1,17 +1,33 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Computer Helper</title>
-    <style>
-        .ver { color: #555; }
-        .status { color: #2e7d32; font-weight: 600; }
-    </style>
-</head>
-<body>
-    <h1>Computer Helper</h1>
-    <p>Система удалённой технической поддержки</p>
-    <p class="ver">Версия 0.0.1</p>
-    <p class="status">Разработка продолжается</p>
-</body>
-</html>
+{% extends "core/base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1>Computer Helper</h1>
+<p class="lead">
+    Система удалённой технической поддержки: пользователь описывает проблему,
+    заявка попадает в базу, инженер поддержки берёт её в работу.
+</p>
+<p class="subtitle">Версия {{ app_version }} · данные хранятся в PostgreSQL</p>
+
+<h2>Состояние базы</h2>
+<ul class="facts">
+    <li><strong>{{ total }}</strong> заявок в базе</li>
+    <li><strong>{{ new_count }}</strong> новых</li>
+    <li>
+        Последняя заявка:
+        {% if last_ticket %}
+            <a href="{% url 'ticket_detail' last_ticket.id %}">№{{ last_ticket.id }} — {{ last_ticket.title }}</a>
+        {% else %}
+            <span class="muted">пока нет ни одной</span>
+        {% endif %}
+    </li>
+</ul>
+
+<h2>Что можно сделать</h2>
+<ul class="links">
+    <li><a href="{% url 'ticket_list' %}">Список заявок</a> — все обращения из базы.</li>
+    <li><a href="{% url 'ticket_create' %}">Новая заявка</a> — форма с проверкой темы.</li>
+    <li><a href="{% url 'ticket_detail' ticket_id=999999 %}">Пример отказа</a> — карточка несуществующей заявки.</li>
+</ul>
+{% endblock %}

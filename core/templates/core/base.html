@@ -1,0 +1,39 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ app_name }}{% endblock %} — Computer Helper</title>
+    <link rel="stylesheet" href="{% static 'core/css/site.css' %}">
+</head>
+<body>
+<header class="topbar">
+    <div class="shell topbar__inner">
+        <a class="brand" href="{% url 'index' %}">
+            Computer Helper
+            <span class="brand__version">версия {{ app_version }}</span>
+        </a>
+        <nav class="nav">
+            <a class="nav__link{% if request.resolver_match.url_name == 'index' %} nav__link--active{% endif %}"
+               href="{% url 'index' %}">Главная</a>
+            <a class="nav__link{% if request.resolver_match.url_name == 'ticket_list' %} nav__link--active{% endif %}"
+               href="{% url 'ticket_list' %}">Заявки</a>
+            <a class="nav__link{% if request.resolver_match.url_name == 'ticket_create' %} nav__link--active{% endif %}"
+               href="{% url 'ticket_create' %}">Новая заявка</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+    <div class="card">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="shell">
+        Computer Helper — система удалённой технической поддержки
+    </div>
+</footer>
+</body>
+</html>
