@@ -15,11 +15,6 @@ docker run --rm -p 8080:8080 romanovilya/mispisit-lab1:0.0.1
 
 После запуска открыть в браузере: http://localhost:8080
 
-## Сборка (для разработчика)
-
-docker buildx build --platform linux/amd64,linux/arm64 \
-  -t romanovilya/mispisit-lab1:0.0.1 --push .
-
 ## Структура
 
 - `Dockerfile` — сборка образа
