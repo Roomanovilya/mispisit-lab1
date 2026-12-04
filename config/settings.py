@@ -4,7 +4,7 @@ import urllib.parse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-lab1-demo-key"
-DEBUG = True  # Временно включим, чтобы видеть ошибки, если что
+DEBUG = True  
 ALLOWED_HOSTS = ["*"]
 
 INSTALLED_APPS = [
