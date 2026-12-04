@@ -1,18 +1,45 @@
 {% extends "core/base.html" %}
+
+{% block title %}Новая заявка{% endblock %}
+
 {% block content %}
-<h1>Создание заявки</h1>
-{% if error %}<div class="error"><strong>Ошибка!</strong> {{ error }}</div>{% endif %}
-<form method="POST">
+<h1>Новая заявка</h1>
+<p class="subtitle">Опишите проблему — заявка попадёт в общий список поддержки.</p>
+
+{% if error %}
+<div class="error">
+    <p><strong>Заявка не создана.</strong></p>
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+<form method="post" action="{% url 'ticket_create' %}">
     {% csrf_token %}
-    <div class="form-group"><label>Тема заявки:</label><input type="text" name="title"></div>
-    <div class="form-group"><label>Описание проблемы:</label><textarea name="description" rows="4"></textarea></div>
-    <div class="form-group"><label>Приоритет:</label>
-        <select name="priority">
-            <option value="Обычный">Обычный</option>
-            <option value="Высокий">Высокий</option>
-            <option value="Критический">Критический</option>
+
+    <div class="field">
+        <label for="id_title">Тема заявки</label>
+        <input type="text" id="id_title" name="title" value="{{ form_data.title }}" maxlength="200">
+        <p class="field__hint">Не короче 5 символов. Тема видна в списке заявок.</p>
+    </div>
+
+    <div class="field">
+        <label for="id_description">Описание проблемы</label>
+        <textarea id="id_description" name="description" rows="5">{{ form_data.description }}</textarea>
+        <p class="field__hint">Необязательное поле.</p>
+    </div>
+
+    <div class="field">
+        <label for="id_priority">Приоритет</label>
+        <select id="id_priority" name="priority">
+            <option value="Обычный"{% if form_data.priority == "Обычный" %} selected{% endif %}>Обычный</option>
+            <option value="Высокий"{% if form_data.priority == "Высокий" %} selected{% endif %}>Высокий</option>
+            <option value="Критический"{% if form_data.priority == "Критический" %} selected{% endif %}>Критический</option>
         </select>
     </div>
-    <button type="submit" class="btn">Создать заявку</button>
+
+    <div class="actions">
+        <button class="button" type="submit">Создать заявку</button>
+        <a class="button button--secondary" href="{% url 'ticket_list' %}">Отмена</a>
+    </div>
 </form>
 {% endblock %}

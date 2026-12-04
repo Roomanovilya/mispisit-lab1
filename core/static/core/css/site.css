@@ -1,0 +1,331 @@
+/* Оформление в духе третьей работы: тёмная шапка, белая карточка, зелёные кнопки. */
+
+:root {
+    --ink: #1e1e2e;
+    --muted: #5b6270;
+    --line: #e0e3e8;
+    --bg: #f2f3f6;
+    --green: #2e7d32;
+    --green-dark: #256428;
+    --red: #b3261e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 Arial, Helvetica, sans-serif;
+}
+
+.shell {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- шапка ---------- */
+
+.topbar {
+    background: var(--ink);
+}
+
+.topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    min-height: 60px;
+}
+
+.brand {
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.brand__version {
+    font-weight: normal;
+    font-size: 13px;
+    color: #b9bdc7;
+    margin-left: 8px;
+}
+
+.nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.nav__link {
+    color: #d6d9df;
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav__link:hover {
+    color: #fff;
+    border-bottom-color: #6f7480;
+}
+
+.nav__link--active {
+    color: #fff;
+    border-bottom-color: #fff;
+    font-weight: bold;
+}
+
+/* ---------- содержимое ---------- */
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(20, 25, 40, 0.08);
+    padding: 32px;
+    margin: 28px 0;
+}
+
+.footer {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 0 0 32px;
+}
+
+h1 {
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 28px 0 10px;
+}
+
+p {
+    margin: 0 0 12px;
+}
+
+a {
+    color: #1558b0;
+}
+
+.lead {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0 0 20px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ---------- кнопки ---------- */
+
+.button {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--green-dark);
+    border-color: var(--green-dark);
+}
+
+.button--secondary {
+    background: #fff;
+    color: var(--ink);
+    border-color: #c8ccd4;
+}
+
+.button--secondary:hover {
+    background: #f4f5f7;
+    border-color: #aab0ba;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+/* ---------- таблица ---------- */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 4px;
+}
+
+th {
+    text-align: left;
+    font-size: 14px;
+    color: var(--muted);
+    background: #f7f8fa;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+tbody tr:hover {
+    background: #fafbfc;
+}
+
+.cell-number {
+    color: var(--muted);
+    width: 52px;
+}
+
+.cell-date {
+    white-space: nowrap;
+}
+
+.cell-note {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* ---------- форма ---------- */
+
+.field {
+    margin: 0 0 18px;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    padding: 10px;
+    border: 1px solid #c8ccd4;
+    border-radius: 4px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    outline: 2px solid rgba(46, 125, 50, 0.35);
+    border-color: var(--green);
+}
+
+.field__hint {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 6px 0 0;
+}
+
+/* ---------- служебные блоки ---------- */
+
+.error {
+    background: #fdecea;
+    color: var(--red);
+    border-left: 4px solid var(--red);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin: 0 0 20px;
+}
+
+.error p {
+    margin: 0 0 6px;
+}
+
+.error p:last-child {
+    margin-bottom: 0;
+}
+
+.empty {
+    border: 1px dashed #c0c5cd;
+    border-radius: 6px;
+    padding: 28px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.empty p {
+    margin: 0 0 8px;
+}
+
+.facts {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 8px;
+}
+
+.facts li {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.facts li:last-child {
+    border-bottom: 0;
+}
+
+.facts strong {
+    font-size: 17px;
+}
+
+.links {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.links li {
+    margin-bottom: 6px;
+}
+
+/* ---------- карточка заявки ---------- */
+
+.params {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 8px 16px;
+    margin: 4px 0 20px;
+}
+
+.params dt {
+    color: var(--muted);
+}
+
+.params dd {
+    margin: 0;
+}
