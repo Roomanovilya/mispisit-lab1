@@ -1,0 +1,47 @@
+{% extends "core/base.html" %}
+
+{% block title %}Заявки{% endblock %}
+
+{% block content %}
+<h1>Заявки</h1>
+<p class="subtitle">Записей в базе: {{ tickets|length }}</p>
+<p><a class="button" href="{% url 'ticket_create' %}">Создать заявку</a></p>
+
+{% if tickets %}
+<table>
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Тема</th>
+            <th>Приоритет</th>
+            <th>Статус</th>
+            <th>Создана</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tickets %}
+        <tr>
+            <td class="cell-number">{{ t.id }}</td>
+            <td>
+                <a href="{% url 'ticket_detail' t.id %}">{{ t.title }}</a>
+                {% if t.description %}
+                <span class="cell-note">{{ t.description|truncatechars:80 }}</span>
+                {% endif %}
+            </td>
+            <td>{{ t.priority }}</td>
+            <td>{{ t.status }}</td>
+            <td class="cell-date">{{ t.created_at|date:"d.m.Y H:i" }}</td>
+            <td><a href="{% url 'ticket_detail' t.id %}">открыть</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty">
+    <p>Заявок пока нет.</p>
+    <p class="muted">Это обычное состояние новой базы: список готов принимать записи.</p>
+    <p><a href="{% url 'ticket_create' %}">Создать первую заявку</a></p>
+</div>
+{% endif %}
+{% endblock %}
